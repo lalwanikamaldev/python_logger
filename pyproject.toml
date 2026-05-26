@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aixp-observability"
+version = "0.1.0"
+description = "Enterprise structured logging, context propagation, tracing hooks, and PHI-safe observability for Python services."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "AIXP" }]
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+otel = [
+    "opentelemetry-api>=1.24.0",
+    "opentelemetry-sdk>=1.24.0",
+    "opentelemetry-exporter-otlp>=1.24.0",
+]
+fastapi = ["fastapi>=0.100.0"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["aixp_observability*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
